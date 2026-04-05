@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* ── ADL Dashboard — Dark Theme ─────────────────────── */
+.dark {
+  --bg-base:       #070a10;
+  --bg-surface:    #0c1018;
+  --bg-elevated:   #131924;
+  --bg-card:       #111722;
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-mid:    rgba(255,255,255,0.11);
+  --border-strong: rgba(255,255,255,0.18);
+  --text-primary:  #e8edf5;
+  --text-secondary:#8899b0;
+  --text-muted:    #3d5068;
+  --adl-accent:    #00d4f0;
+
+  --background: #070a10;
+  --foreground: #e8edf5;
+  --card: #111722;
+  --card-foreground: #e8edf5;
+  --popover: #131924;
+  --popover-foreground: #e8edf5;
+  --primary: #00d4f0;
+  --primary-foreground: #070a10;
+  --secondary: #131924;
+  --secondary-foreground: #e8edf5;
+  --muted: #131924;
+  --muted-foreground: #8899b0;
+  --accent: #131924;
+  --accent-foreground: #00d4f0;
+  --destructive: #f04060;
+  --border: rgba(255,255,255,0.06);
+  --input: rgba(255,255,255,0.08);
+  --ring: #00d4f0;
+  --radius: 0.5rem;
+  --sidebar: #0c1018;
+  --sidebar-foreground: #e8edf5;
+  --sidebar-primary: #00d4f0;
+  --sidebar-primary-foreground: #070a10;
+  --sidebar-accent: #131924;
+  --sidebar-accent-foreground: #e8edf5;
+  --sidebar-border: rgba(255,255,255,0.06);
+  --sidebar-ring: #00d4f0;
+}
+
+/* ── ADL Dashboard — Light Theme ────────────────────── */
+:root {
+  --bg-base:       #f2f5f9;
+  --bg-surface:    #ffffff;
+  --bg-elevated:   #eaeff6;
+  --bg-card:       #ffffff;
+  --border-subtle: rgba(0,0,0,0.06);
+  --border-mid:    rgba(0,0,0,0.11);
+  --border-strong: rgba(0,0,0,0.18);
+  --text-primary:  #0f1923;
+  --text-secondary:#4a5c72;
+  --text-muted:    #9bacc0;
+  --adl-accent:    #0077b6;
+
+  /* Signal colors — same in both themes */
+  --c-confirmed-up:  #1565C0;
+  --c-silent-accum:  #00C853;
+  --c-bull-div:      #F9A825;
+  --c-neutral:       #546E7A;
+  --c-bear-div:      #EF6C00;
+  --c-silent-dist:   #C62828;
+  --c-confirmed-dn:  #6A1B9A;
+
+  --background: #f2f5f9;
+  --foreground: #0f1923;
+  --card: #ffffff;
+  --card-foreground: #0f1923;
+  --popover: #ffffff;
+  --popover-foreground: #0f1923;
+  --primary: #0077b6;
+  --primary-foreground: #ffffff;
+  --secondary: #eaeff6;
+  --secondary-foreground: #0f1923;
+  --muted: #eaeff6;
+  --muted-foreground: #4a5c72;
+  --accent: #eaeff6;
+  --accent-foreground: #0077b6;
+  --destructive: #C62828;
+  --border: rgba(0,0,0,0.07);
+  --input: rgba(0,0,0,0.06);
+  --ring: #0077b6;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f1923;
+  --sidebar-primary: #0077b6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaeff6;
+  --sidebar-accent-foreground: #0f1923;
+  --sidebar-border: rgba(0,0,0,0.07);
+  --sidebar-ring: #0077b6;
+}
+
+/* ── Base styles ─────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* ── Financial mono numbers ──────────────────────────── */
+.font-financial {
+  font-family: 'Courier New', Courier, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ── Skeleton loader ─────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 0%,
+    var(--border-mid)  50%,
+    var(--bg-elevated) 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 3px;
+}
+
+/* ── Premium card hover ──────────────────────────────── */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+/* ── Scrollbar styling ───────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: var(--bg-base); }
+::-webkit-scrollbar-thumb  { background: var(--border-mid); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* ── Focus ring ──────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--adl-accent);
+  outline-offset: 2px;
+}
+
+/* ── Pill / filter button ────────────────────────────── */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border-mid);
+  color: var(--text-secondary);
+  background: transparent;
+  white-space: nowrap;
+}
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.filter-pill.active {
+  color: var(--bg-base);
+}
